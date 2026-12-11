@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cmath>
 #include <cstdint>
 
 /**
@@ -74,32 +75,39 @@ namespace UnitConverter {
     }
 
     // ========== Integer Conversion Helpers ==========
+    // Half-away-from-zero so +x and -x keep the same magnitude, including .5.
+
+    namespace rounding_detail {
+        inline int32_t HalfAwayFromZero(float value) {
+            return static_cast<int32_t>(std::lround(value));
+        }
+    }
 
     /**
      * @brief Convert pressure from Bar to PSI (integer)
      * @param bar Pressure in Bar
-     * @return Pressure in PSI (rounded)
+     * @return Pressure in PSI (half away from zero)
      */
     inline int32_t BarToPsiInt(int32_t bar) {
-        return static_cast<int32_t>(BarToPsi(static_cast<float>(bar)));
+        return rounding_detail::HalfAwayFromZero(BarToPsi(static_cast<float>(bar)));
     }
 
     /**
      * @brief Convert pressure from Bar to kPa (integer)
      * @param bar Pressure in Bar
-     * @return Pressure in kPa (rounded)
+     * @return Pressure in kPa (half away from zero)
      */
     inline int32_t BarToKpaInt(int32_t bar) {
-        return static_cast<int32_t>(BarToKpa(static_cast<float>(bar)));
+        return rounding_detail::HalfAwayFromZero(BarToKpa(static_cast<float>(bar)));
     }
 
     /**
      * @brief Convert temperature from Celsius to Fahrenheit (integer)
      * @param celsius Temperature in Celsius
-     * @return Temperature in Fahrenheit (rounded)
+     * @return Temperature in Fahrenheit (half away from zero)
      */
     inline int32_t CelsiusToFahrenheitInt(int32_t celsius) {
-        return static_cast<int32_t>(CelsiusToFahrenheit(static_cast<float>(celsius)));
+        return rounding_detail::HalfAwayFromZero(CelsiusToFahrenheit(static_cast<float>(celsius)));
     }
 
 } // namespace UnitConverter
