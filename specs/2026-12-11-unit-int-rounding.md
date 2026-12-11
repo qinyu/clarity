@@ -62,7 +62,7 @@
 
 ### T1 整数换算四舍五入与主机单测
 
-- **状态**：已实现，待提交号回填
+- **状态**：已完成。实现提交 `1baaf8c042aac75868289eb3c4542866f194f56f`（本回填若另有文档提交，不改变代码）。
 
 - 仓库：本仓库。文件：`include/utilities/unit_converter.h`、`test/host/cases/unit-converter/*.cpp`、本 Spec 回填。
 - 依赖：无。
@@ -85,4 +85,4 @@
 - 红灯：改取整前 `./test/host/run_host_tests.sh` 在 unit-converter 套件失败（1 Bar→14、1 °C→33、±1184 停在一半、 -21 °C→-5），其余既有套件通过。根因是 `static_cast<int32_t>` 向零截断。
 - 绿灯：三函数改为共用 `std::lround`（一半远离零）后，同一命令退出码 0，含 smoke、oil-temperature、theme_menu_focus、unit-converter。
 - 检视：浮点函数未改；预期值是字面量，不是再调一次取整函数；传感器截断路径未假装覆盖。
-- 提交号：随本分支提交后回填。
+- 提交号：实现与主机单测在 `1baaf8c042aac75868289eb3c4542866f194f56f`。该提交前全量主机单测退出码 0。
